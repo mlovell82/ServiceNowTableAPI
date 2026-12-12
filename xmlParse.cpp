@@ -3,7 +3,7 @@
 
 int main() {
     pugi::xml_document doc;
-    if (!doc.load_file("config.xml")) return -1;
+    if (!doc.load_file("cat_item_iphone.xml")) return -1;
 
     // Traverse nodes or use XPath
     for (pugi::xml_node tool : doc.child("Profile").child("Tools").children("Tool")) {
