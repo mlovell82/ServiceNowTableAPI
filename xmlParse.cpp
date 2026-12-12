@@ -3,12 +3,18 @@
 
 int main() {
     pugi::xml_document doc;
-    if (!doc.load_file("cat_item_iphone.xml")) return -1;
+    
+    if (!doc.load_file("cat_item_iphoneA.xml")) return -1;
+    
+  
+    pugi::xml_node target = doc.child("unload").child("sc_cat_item");
 
-    // Traverse nodes or use XPath
-    for (pugi::xml_node tool : doc.child("Profile").child("Tools").children("Tool")) {
-        std::cout << "Tool: " << tool.attribute("Filename").value()
-                  << " | Timeout: " << tool.attribute("Timeout").as_int() << "\n";
+    // All children of <child>
+    for (pugi::xml_node grand_child : target.children()) {
+        std::cout << grand_child.name() <<" :: " << grand_child.child_value() << std::endl;
     }
+    std::cout << "Program executes!" << std::endl;
+    
+        
     return 0;
 }
