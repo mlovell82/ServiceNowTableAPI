@@ -6,6 +6,19 @@
 
 int main(int argc, char *argv[]){
     pugi::xml_document doc;
+    if (!doc.load_file(argv[2])) return -1;
+    pugi::xml_node target = doc.child("unload").child("sc_cat_item");
+
+    std::cout << target.child("name").name() << " :: " << target.child("name").child_value() << std::endl;
+    std::cout << target.child("sys_id").name() << " :: " << target.child("sys_id").child_value() << std::endl;
+
+    // All children of <child>
+    //for (pugi::xml_node grand_child : target.children()) {
+        //if(grand_child.name() == "name"){//} || grand_child.name() == "sys_id")
+            //std::cout << grand_child.name() <<" :: " << grand_child.child_value() << std::endl;
+        //}
+    //}
+
     //std::ifstream file("ExpectedOutcomes.csv");
     std::ifstream file(argv[1]);
 
