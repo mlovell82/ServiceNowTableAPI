@@ -3,21 +3,10 @@
 #include <sstream>
 #include <string>
 #include "pugixml.hpp"
+#include <assert.h>
 
 int main(int argc, char *argv[]){
-    pugi::xml_document doc;
-    if (!doc.load_file(argv[2])) return -1;
-    pugi::xml_node target = doc.child("unload").child("sc_cat_item");
-
-    std::cout << target.child("name").name() << " :: " << target.child("name").child_value() << std::endl;
-    std::cout << target.child("sys_id").name() << " :: " << target.child("sys_id").child_value() << std::endl;
-
-    // All children of <child>
-    //for (pugi::xml_node grand_child : target.children()) {
-        //if(grand_child.name() == "name"){//} || grand_child.name() == "sys_id")
-            //std::cout << grand_child.name() <<" :: " << grand_child.child_value() << std::endl;
-        //}
-    //}
+    
 
     //std::ifstream file("ExpectedOutcomes.csv");
     std::ifstream file(argv[1]);
@@ -50,13 +39,17 @@ const int MAX_COLS = 100;
     // close the file after read opeartion is complete
     file.close();
 
-    // Print the data stored in the 2D array
-    for (int i = 0; i < row; i++) {
-        for (int j = 0; j < MAX_COLS && !data[i][j].empty();
-             j++) {
-            std::cout << data[i][j] << " ";
-        }
-        std::cout << std::endl;
+    pugi::xml_document doc;
+    if (!doc.load_file(argv[2])) return -1;
+    pugi::xml_node target = doc.child("unload").child("sc_cat_item");
+
+    for(int i = 0; i < MAX_COLS; i++){
+        std::string actual_test_data = target.child(data[0][i]).child_value();
+        std::string expected_test_data = data[1][i];
+        assert(actual_test_data == expected_test_data);
     }
+
+    std::cout << "All test data matched!" << std::endl;
+
     return 0;
 }
